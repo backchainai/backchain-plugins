@@ -1,0 +1,31 @@
+{
+  "name": "backchain-plugins",
+  "owner": {
+    "name": "Backchain",
+    "url": "https://backchain.ai"
+  },
+  "metadata": {
+    "description": "Claude Code plugins by Backchain AI — decision analysis, advisory frameworks, and AI-powered workflows",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "advisors",
+      "source": "./advisors",
+      "description": "Team of Rivals advisory panel — four specialized advisors for multi-role decision analysis",
+      "category": "productivity"
+    },
+    {
+      "name": "diogenes",
+      "source": "./diogenes",
+      "description": "Senior-reviewer audit for AI-slop and LLM-generation tells in written content",
+      "category": "productivity"
+    },
+    {
+      "name": "scriptorium",
+      "source": "./scriptorium",
+      "description": "Diataxis-grounded documentation authoring and placement: routes a document to tutorial, how-to guide, reference, or explanation, then checks its markdown against CommonMark 0.31.2",
+      "category": "productivity"
+    }
+  ]
+}

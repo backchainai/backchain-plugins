@@ -1,0 +1,30 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+
+# Eval workspaces (ephemeral results from skill evaluation runs)
+advisors-workspace/
+diogenes-workspace/
+scriptorium-workspace/
+trigger-evals-workspace/
+
+# Eval tooling
+advisors/evals/.venv/
+advisors/evals/.env
+diogenes/evals/.venv/
+diogenes/evals/.env
+__pycache__/
+*.py[cod]
+
+# Local Claude Code configuration (not tracked)
+.claude/
+
+# Local git worktrees (not tracked)
+.worktrees/

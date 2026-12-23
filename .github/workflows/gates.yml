@@ -1,0 +1,94 @@
+name: gates
+
+on:
+  pull_request:
+    branches: [main]
+
+# Least privilege: `contents: read` is all the structural and lint gates need.
+#
+# Declaring this block sets every unlisted scope to `none`, so an omitted
+# scope is a 403 at runtime rather than a quietly relaxed check. Add a scope
+# only with a read to justify it. Nothing in this job writes.
+permissions:
+  contents: read
+
+jobs:
+  # The job name is the status-check context branch protection references.
+  # Keep it stable: renaming it silently detaches the protection rule.
+  gates:
+    name: gates
+    runs-on: ubuntu-latest
+    steps:
+      # Both gates discover files through the git index (`git ls-files
+      # --cached ...`), so the checkout must leave a real .git with a
+      # populated index. A default actions/checkout does exactly that; do
+      # not add sparse-checkout or a partial-clone filter here or discovery
+      # silently collects nothing. The default depth of 1 is enough: the
+      # gates read the index, never history.
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          # Nothing in this job writes to the repository.
+          persist-credentials: false
+
+      - name: Verify runner prerequisites
+        # structure.sh exits 2 without jq or python3; test_structure.sh exits
+        # 1 without python3. The lint gate needs npm to install the Claude
+        # Code CLI and Node >= 22 to run it (engines.node >= 22.0.0).
+        # structure.sh and its self-test use git, so git must be present.
+        # ubuntu-latest ships jq 1.7, Python 3.12, Node 24 and git today;
+        # this step is the tripwire if that changes.
+        run: |
+          command -v python3
+          command -v jq
+          command -v node
+          command -v npm
+          command -v git
+          python3 --version
+          jq --version
+          node --version
+          npm --version
+          git --version
+
+      - name: Gate self-test
+        # Run the self-test first, unnested, so a broken gate reports its own
+        # red/green case output directly instead of being surfaced as
+        # captured text inside a structure.sh Stage D failure.
+        run: bash scripts/gates/test_structure.sh
+
+      - name: Structural gate
+        # Deliberately NOT run with GATE_SELFTEST=1. Setting the guard would
+        # avoid re-running the self-test the previous step already ran, but
+        # Stage D also refuses an *untracked* scripts/gates/test_*.sh, and
+        # skipping the stage would drop that check. The duplicate self-test
+        # run costs a few seconds; the lost coverage would be permanent.
+        run: bash scripts/gates/structure.sh
+
+      - name: Install Claude Code CLI
+        # Pinned deliberately: an unpinned install lets an upstream CLI
+        # release turn this required check red with no change in this
+        # repository. Bump the version here on purpose, in a pull request
+        # that shows the new CLI still passes. Kept as its own step so an
+        # install failure (registry outage, rate limit) reads as a red
+        # "Install Claude Code CLI" rather than a red "Lint gate", which
+        # means a genuine validation failure and an infrastructure failure
+        # are told apart by step name alone.
+        #
+        # Nobody owns this pin: no cadence, no dependency bot. It moves
+        # when this check goes red or a newer CLI is wanted. See
+        # docs/decisions/cli-pin-ownership.md before adding a watcher.
+        run: npm install -g @anthropic-ai/claude-code@2.1.261
+
+      - name: Lint gate
+        # `claude plugin validate` reads .claude-plugin/marketplace.json and
+        # the plugin.json each entry points at. It needs no credentials and
+        # makes no network call -- verified by running it under a stripped
+        # environment with an empty HOME and again with no network namespace,
+        # exit 0 both times -- so there is no secret to manage here and this
+        # step behaves the same on a fork pull request.
+        #
+        # --strict, not plain validate: plain `validate` exits 0 on warnings,
+        # so it would pass manifest warnings. --strict exits 1 on them, which
+        # is the whole point of the gate. CLAUDE.md documents --strict as the
+        # local command too, so a green local run means a green run here.
+        run: claude plugin validate . --strict

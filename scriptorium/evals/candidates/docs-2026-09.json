@@ -1,0 +1,14 @@
+[
+  {
+    "name": "incumbent",
+    "description": "Routes one document to its Diataxis mode (tutorial, how-to guide, reference, explanation), drafts or edits it under that mode's constraints, and checks its markdown form against CommonMark 0.31.2. Use when: writing or generating documentation, deciding where a doc belongs, moving or reorganizing docs, splitting a document serving two audiences, reviewing docs for mode contamination, checking markdown form. Trigger phrases: what kind of doc is this, where does this doc belong, split this document, review this doc's placement, check this markdown, is this a tutorial or a how-to guide. Not for: ADRs and decision records, commit messages, changelogs and release notes, code comments and docstrings, CLAUDE.md and agent or tool config. Checks mode, placement, and markdown form only, never factual accuracy."
+  },
+  {
+    "name": "symptom-led",
+    "description": "Handles one document, existing or planned: a .md file sitting in the wrong place, a guide that has grown into an essay with the commands buried at the bottom, a page that serves two readers at once, a walkthrough that reads like a lookup table, a README buried under badges and history, or a request to create a docs directory tree before any content exists. Sorts it into tutorial, how-to guide, reference, or explanation; drafts or restructures it under that mode; proposes a split when one page carries two; checks its markdown against CommonMark 0.31.2. Ask where a doc belongs, what kind it is, whether to split it, or how to trim and reorder it. Declines: ADRs and decision records, changelogs and release notes, commit messages and PR descriptions, code comments and docstrings, CLAUDE.md and agent or tool config, renaming internal runbooks, bare markdown-syntax questions, tone or brand-voice review, and correcting a page whose facts no longer match the code."
+  },
+  {
+    "name": "boundary-led",
+    "description": "Diataxis routing, placement, and markdown form for one document. Fires on: deciding whether a page is or should be a tutorial, how-to guide, reference, or explanation; where a new .md file belongs and what shape it takes once it moves; splitting a page that mixes rationale with steps or a lesson with a lookup table; trimming and reordering a README; drafting a page under one mode's constraints; checking a written document against CommonMark 0.31.2; a request to scaffold a docs folder ahead of content. Declines: ADRs and decision records, changelogs and release notes, commit messages and PR descriptions, code comments and docstrings, CLAUDE.md and agent or tool config, renaming internal runbooks, standalone markdown-syntax questions, tone and brand-voice review, and updating a page whose content no longer matches the code. Judges mode, placement, and form only: never accuracy, never voice."
+  }
+]

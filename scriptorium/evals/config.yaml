@@ -1,0 +1,29 @@
+workspace: scriptorium-workspace
+model: claude-sonnet-4-6
+grading_model: claude-haiku-4-5
+
+# Each skill declares:
+#   path: skill directory (relative to repo root)
+#   baseline_prompt: what a user would reasonably type without the skill
+#   fixture_root: directory holding per-scenario fixture trees (relative to repo root).
+#     Each fixture directory is the workspace the eval runner copies in before the
+#     run and inspects (via post-run filesystem snapshot) after it.
+#   tools: comma-separated tool list granted during the run. The docs skill reads a
+#     document, may draft or edit one, and may run the bundled markdown linter, so
+#     it needs Read, Write, and Bash.
+skills:
+  docs:
+    path: scriptorium/skills/docs
+    baseline_prompt: "Where does this document belong, and is its markdown clean? I don't have a documentation-routing tool, just tell me directly."
+    fixture_root: scriptorium/evals/fixtures
+    tools: "Read,Write,Bash"
+    workspace: scriptorium/evals/fixtures/trigger-workspace
+    trigger_eval_set: scriptorium/skills/docs/evals/trigger-evals.json
+
+# The trigger harness has landed, at scripts/evals/run_trigger_evals.py (repo-level,
+# not plugin-scoped): it measures whether a candidate description makes the model
+# reach for the skill on its own, using the workspace and trigger_eval_set keys
+# above. The behavioral runner (run_evals.py, pyproject.toml, uv.lock) referenced
+# elsewhere in this file remains deliberate follow-up work and has not landed.
+# scriptorium-workspace/ (the per-run scratch copy of a fixture tree) is already
+# in .gitignore for when it does.

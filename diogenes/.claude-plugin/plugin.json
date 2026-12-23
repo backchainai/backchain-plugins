@@ -1,0 +1,21 @@
+{
+  "name": "diogenes",
+  "description": "Senior-reviewer audit for AI-slop and LLM-generation tells in written content. The audit skill forks into the diogenes subagent (Sonnet, read-only tools plus WebFetch) and returns a verdict, attributable findings, authenticity improvements, and a human rewrite.",
+  "version": "0.1.1",
+  "author": {
+    "name": "Chris Krough",
+    "email": "dev@krough.org",
+    "url": "https://dev.krough.org"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "ai-slop",
+    "content-audit",
+    "writing-voice",
+    "llm-detection",
+    "editorial",
+    "agentskills"
+  ],
+  "repository": "https://github.com/backchainai/backchain-plugins",
+  "homepage": "https://github.com/backchainai/backchain-plugins/tree/main/diogenes"
+}
